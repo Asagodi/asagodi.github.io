@@ -8,8 +8,12 @@ nav_order: 4
 ---
 
 <style>
-  .video-thumb { position: relative; display: block; max-width: 640px; }
-  .video-thumb img { width: 100%; border-radius: 4px; border: 1px solid var(--global-divider-color); background: white; }
+  /* every thumbnail gets the same 16:9 frame; the figure is fitted inside without cropping */
+  .video-thumb {
+    position: relative; display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9;
+    padding: 12px; background: white; border: 1px solid var(--global-divider-color); border-radius: 4px; overflow: hidden;
+  }
+  .video-thumb img { width: 100%; height: 100%; object-fit: contain; }
   .video-thumb .play {
     position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
     width: 72px; height: 72px; border-radius: 50%; background: rgba(0, 0, 0, 0.6);
