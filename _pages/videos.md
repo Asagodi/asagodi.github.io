@@ -24,13 +24,21 @@ nav_order: 4
 
 {% for v in site.data.videos %}
 
+{% if v.slideslive %}
+  {% capture watch_url %}https://slideslive.com/{{ v.slideslive }}{% endcapture %}
+  {% assign watch_label = "watch on SlidesLive" %}
+{% else %}
+  {% assign watch_url = v.link %}
+  {% assign watch_label = v.link_label | default: "watch" %}
+{% endif %}
+
 <div class="video-entry mb-5">
   <h4 class="mb-1">{{ v.title }}</h4>
   <p class="text-muted mb-2">
-    {{ v.event }}{% if v.paper %} · <a href="{{ v.paper }}">paper</a>{% endif %}{% if v.slideslive %} · <a href="https://slideslive.com/{{ v.slideslive }}">watch on SlidesLive</a>{% endif %}
+    {{ v.event }}{% if v.paper %} · <a href="{{ v.paper }}">paper</a>{% endif %}{% if watch_url != "" and watch_url %} · <a href="{{ watch_url }}">{{ watch_label }}</a>{% endif %}
   </p>
-  {% if v.slideslive %}
-  <a class="video-thumb" href="https://slideslive.com/{{ v.slideslive }}" aria-label="Watch {{ v.title }} on SlidesLive">
+  {% if watch_url != "" and watch_url and v.thumbnail %}
+  <a class="video-thumb" href="{{ watch_url }}" aria-label="{{ watch_label | capitalize }}: {{ v.title }}">
     <img src="{{ v.thumbnail | relative_url }}" alt="{{ v.title }}" loading="lazy">
     <span class="play"></span>
   </a>

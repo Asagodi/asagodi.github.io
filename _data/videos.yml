@@ -3,6 +3,15 @@
 #   NeurIPS talks cannot be embedded on other sites, so they show
 #   `thumbnail` (an image path) as a link that opens SlidesLive.
 # youtube: the video id from https://www.youtube.com/watch?v=<id> (embedded)
+# link (+ link_label): any other page where the video plays, shown with `thumbnail`
+
+- title: Universal Approximation Theorems for Dynamical Systems with Infinite-Time Horizon Guarantees
+  event: NeurIPS 2026
+  date: 2026-12
+  paper: https://arxiv.org/abs/2602.08640
+  link: https://neurips.cc/virtual/2026/loc/sydney/poster/153723
+  link_label: watch on the NeurIPS site
+  thumbnail: /assets/img/publication_preview/uap_landscape.png
 
 - title: Back to the Continuous Attractor
   event: NeurIPS 2024
