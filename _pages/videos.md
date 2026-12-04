@@ -11,17 +11,18 @@ nav_order: 4
   /* every thumbnail gets the same 16:9 frame; the figure is fitted inside without cropping */
   .video-thumb {
     position: relative; display: block; width: 100%; max-width: 640px; aspect-ratio: 16 / 9;
-    padding: 12px; background: white; border: 1px solid var(--global-divider-color); border-radius: 4px; overflow: hidden;
+    padding: 0; background: white; border: 1px solid var(--global-divider-color); border-radius: 4px; overflow: hidden;
   }
   .video-thumb img { width: 100%; height: 100%; object-fit: contain; }
+  /* play button in the top-left corner, where title slides are empty; sized to the frame so it stays clear of the text on phones */
   .video-thumb .play {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: 72px; height: 72px; border-radius: 50%; background: rgba(0, 0, 0, 0.6);
+    position: absolute; top: 2.5%; left: 2.5%;
+    width: min(56px, 9%); aspect-ratio: 1; border-radius: 50%; background: rgba(0, 0, 0, 0.6);
     display: flex; align-items: center; justify-content: center; transition: background 0.2s;
   }
   .video-thumb .play::after {
-    content: ""; margin-left: 6px;
-    border-style: solid; border-width: 14px 0 14px 24px; border-color: transparent transparent transparent white;
+    content: ""; width: 38%; aspect-ratio: 0.87; margin-left: 8%;
+    background: white; clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .video-thumb:hover .play { background: var(--global-theme-color); }
 </style>
